@@ -1,22 +1,29 @@
-const button = document.getElementById("btn");
-const input = document.querySelector("input[type=text]");
-const square = document.getElementById("square");
-const circle = document.getElementById("circle");
-const inputRange = document.querySelector("input[type=range]");
+const DomElement = function (selector, height, width, bg, fontSize) {
+    this.selector = selector;
+    this.height = height;
+    this.width = width;
+    this.bg = bg;
+    this.fontSize = fontSize;
 
-const ebtn = document.getElementById("e_btn");
+    this.createTeg = function (text) {
+        const styles = `height: ${this.height}px; width: ${this.width}px; background: ${this.bg}; font-size: ${this.fontSize}px;`;
+        if (this.selector[0] === ".") {
+            const div = document.createElement("div");
+            div.classList.add(this.selector.slice(1));
+            div.style.cssText = styles;
+            div.textContent = text;
+            return div;
+        } else if (this.selector[0] === "#") {
+            const p = document.createElement("p");
+            p.id = this.selector.slice(1);
+            p.style.cssText = styles;
+            p.textContent = text;
+            return p;
+        }
+    };
+};
 
-button.addEventListener("click", () => {
-    const color = input.value.trim();
-    if (color) {
-        square.style.backgroundColor = color;
-    }
-});
-
-ebtn.style.display = "none";
-
-inputRange.addEventListener("input", (e) => {
-    const value = e.target.value;
-    circle.style.width = value + "%";
-    circle.style.height = value + "%";
-});
+const selectorHeader = new DomElement(".header", 100, 100, "red", 20);
+const body = document.querySelector(".body");
+const createdElement = selectorHeader.createTeg("Я шапка");
+body.append(createdElement);
