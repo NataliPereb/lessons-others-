@@ -23,7 +23,28 @@ const DomElement = function (selector, height, width, bg, fontSize) {
     };
 };
 
-const selectorHeader = new DomElement(".header", 100, 100, "red", 20);
+/*const selectorHeader = new DomElement(".header", 100, 100, "red", 20);
 const body = document.querySelector(".body");
 const createdElement = selectorHeader.createTeg("Я шапка");
+body.append(createdElement);*/
+
+const square = new DomElement(".div", 100, 100, "green", 0);
+const body = document.querySelector(".body");
+const createdElement = square.createTeg("Я квадрат");
 body.append(createdElement);
+
+createdElement.style.position = "absolute";
+
+document.addEventListener("keydown", (event) => {
+    let currentTop = parseInt(createdElement.style.top) || 0;
+    let currentLeft = parseInt(createdElement.style.left) || 0;
+    if (event.code === "ArrowUp") {
+        createdElement.style.top = currentTop - 10 + "px";
+    } else if (event.code === "ArrowDown") {
+        createdElement.style.top = currentTop + 10 + "px";
+    } else if (event.code === "ArrowLeft") {
+        createdElement.style.left = currentLeft - 10 + "px";
+    } else if (event.code === "ArrowRight") {
+        createdElement.style.left = currentLeft + 10 + "px";
+    }
+});
