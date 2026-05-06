@@ -1,90 +1,57 @@
-class Worker {
-    constructor(name, surname, age, position) {
-        this.name = name;
-        this.surname = surname;
-        this.age = age;
-        this.position = position;
-    }
+const timeDay = document.querySelector(".timeDay");
+const dayDiv = document.querySelector(".day");
+const timeDiv = document.querySelector(".time");
+const newYearDiv = document.querySelector(".newYear");
 
-    get age() {
-        return this._age;
-    }
+const getTimeOfDay = (hours) => {
+    if (hours >= 6 && hours < 12) return "Доброе утро";
+    if (hours >= 12 && hours < 18) return "Добрый день";
+    if (hours >= 18 && hours < 24) return "Добрый вечер";
+    return "Доброй ночи";
+};
 
-    set age(value) {
-        if (value < 18) {
-            console.log("Слишком молод!");
-        } else if (value > 65) {
-            console.log("Пенсионный возраст!");
-        } else {
-            this._age = value;
-        }
-    }
+const getDayDate = (date) => {
+    const days = [
+        "Воскресенье",
+        "Понедельник",
+        "Вторник",
+        "Среда",
+        "Четверг",
+        "Пятница",
+        "Суббота",
+    ];
+    return days[date.getDay()];
+};
 
-    getInfo() {
-        return {
-            fullName: `${this.name} ${this.surname}`,
-            age: this.age,
-            position: this.position,
-        };
-    }
+const getTimeNow = (hours, minutes, seconds) => {
+    let ampm = hours >= 12 ? "PM" : "AM";
+    let fHours = hours < 10 ? "0" + hours : hours;
+    let fMinutes = minutes < 10 ? "0" + minutes : minutes;
+    let fSecond = seconds < 10 ? "0" + seconds : seconds;
+    return {
+        hours: fHours,
+        minutes: fMinutes,
+        seconds: fSecond,
+        ampm: ampm,
+    };
+};
 
-    birthday(ege) {
-        this.age += 1;
-        return this.age;
-    }
-}
+const getDayCounNewYear = (date) => {
+    const newYearDay = new Date(2026, 11, 31);
+    const current = Math.floor((newYearDay - date) / (1000 * 60 * 60 * 24));
+    return current;
+};
 
-class Driver extends Worker {
-    constructor(
-        name,
-        surname,
-        age,
-        position,
-        drivingCategory,
-        experienceYears,
-    ) {
-        super(name, surname, age, position);
-        this.drivingCategory = drivingCategory;
-        this.experienceYears = experienceYears;
-    }
+const upDateClock = () => {
+    const date = new Date();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const seconds = date.getSeconds();
 
-    showLicense() {
-        return this.drivingCategory;
-    }
-
-    addExperience(years) {
-        this.experienceYears += 1;
-        return this.experienceYears;
-    }
-}
-
-class Programmer extends Worker {
-    constructor(
-        name,
-        surname,
-        age,
-        position,
-        programmingLanguage,
-        experienceYears,
-    ) {
-        super(name, surname, age, position);
-        this.programmingLanguage = programmingLanguage;
-        this.experienceYears = experienceYears;
-    }
-}
-
-class Designer extends Worker {
-    constructor(name, surname, age, position, software, portfolioCount) {
-        super(name, surname, age, position);
-        this.software = software;
-        this.portfolioCount = portfolioCount;
-    }
-}
-
-class Manager extends Worker {
-    constructor(name, surname, age, position, teamSize, department) {
-        super(name, surname, age, position);
-        this.teamSize = teamSize;
-        this.department = department;
-    }
-}
+    timeDay.textContent = getTimeOfDay(hours);
+    dayDiv.textContent = `Сегодня: ${getDayDate(date)}`;
+    const time = getTimeNow(hours, minutes, seconds);
+    timeDiv.textContent = `Текущее время: ${time.hours}:${time.minutes}:${time.seconds} ${time.ampm}`;
+    newYearDiv.textContent = `До нового года осталось: ${getDayCounNewYear(date)} дней`;
+};
+upDateClock();
